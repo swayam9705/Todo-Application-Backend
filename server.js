@@ -5,6 +5,8 @@ import connectDB from "./config/db.js"
 
 import todoRouter from "./routes/todo.routes.js"
 
+import errorHandler from "./middlewares/error.middleware.js"
+
 dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -18,7 +20,7 @@ connectDB()
 
 // routers
 app.use("/api/todos", todoRouter)
-
+app.use(errorHandler)
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`)
